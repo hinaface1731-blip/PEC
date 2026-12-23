@@ -117,18 +117,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 h-[78px] border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-8">
+      <nav className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-3">
         {/* Logo */}
-        <Link href="/" className="flex min-w-0 items-center gap-2">
-          <Logo alt={t('Полярная Экспедиционная Компания', 'Polar Expedition Company')} priority />
+        <Link href="/" className="flex min-w-0 justify-self-start items-center gap-2 text-[var(--text)] hover:text-[var(--accent)] transition-colors">
+          <Logo />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center justify-center gap-1">
+        <div className="hidden lg:flex items-center justify-center xl:gap-1">
           {/* О компании */}
           <Link
             href="/about"
-            className={`px-4 py-2 rounded-lg transition-all duration-200 ${
+            className={`px-1.5 min-[1120px]:px-3 xl:px-4 py-2 rounded-lg transition-all duration-200 ${
               isActive('/about')
                 ? 'text-accent-foreground bg-[var(--accent-glow)] font-medium'
                 : 'text-[var(--text)] hover:text-accent-foreground hover:bg-[var(--bg3)]'
@@ -154,7 +154,7 @@ export function Header() {
               onClick={(e) => setServicesOpen((open) => (e.detail === 0 ? !open : true))}
               aria-expanded={servicesOpen}
               aria-haspopup="true"
-              className={`flex items-center gap-1 px-4 py-2 rounded-lg transition-all duration-200 ${
+              className={`flex items-center gap-1 px-1.5 min-[1120px]:px-3 xl:px-4 py-2 rounded-lg transition-all duration-200 ${
                 isServicesActive()
                   ? 'text-accent-foreground bg-[var(--accent-glow)] font-medium'
                   : 'text-[var(--text)] hover:text-accent-foreground hover:bg-[var(--bg3)]'
@@ -203,7 +203,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className={`px-4 py-2 rounded-lg transition-all duration-200 ${
+              className={`px-1.5 min-[1120px]:px-3 xl:px-4 py-2 rounded-lg transition-all duration-200 ${
                 isActive(item.href)
                   ? 'text-accent-foreground bg-[var(--accent-glow)] font-medium'
                   : 'text-[var(--text)] hover:text-accent-foreground hover:bg-[var(--bg3)]'
@@ -215,7 +215,7 @@ export function Header() {
         </div>
 
         {/* Right side controls */}
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 justify-self-end items-center gap-1 sm:gap-2">
           <button
             type="button"
             onClick={() => setLanguage(language === 'ru' ? 'en' : 'ru')}
@@ -255,7 +255,7 @@ export function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden absolute top-[78px] left-0 right-0 bg-[var(--bg)]/95 backdrop-blur-xl border-b border-[var(--border)] overflow-hidden z-50"
+            className="lg:hidden absolute top-[78px] left-0 right-0 bg-[var(--bg)] border-b border-[var(--border)] overflow-hidden z-50"
           >
             <div className="px-6 py-4 space-y-2 max-h-[calc(100vh-78px)] overflow-y-auto">
               {/* О компании */}
