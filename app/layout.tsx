@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { LanguageProvider } from '@/components/language-provider'
 import { LocalizedHtml } from '@/components/localized-html'
 import './globals.css'
+import './editorial.css'
 
 const manrope = localFont({
   src: './fonts/manrope-variable.ttf',
@@ -19,11 +20,11 @@ export const metadata: Metadata = {
     default: 'Полярная Экспедиционная Компания',
     template: '%s — Полярная Экспедиционная Компания',
   },
-  description: 'Геологоразведочная компания полного цикла. 18+ лет работы в Арктике и Сибири. Геология, геофизика, бурение, лаборатория.',
+  description: 'Геологоразведочная компания полного цикла. Работаем в Арктике и Сибири с 2008 года. Геология, геофизика, бурение, лаборатория.',
   keywords: 'геологоразведка, ГРР, бурение, геофизика, Арктика, Сибирь, геологические работы',
   openGraph: {
     title: 'Полярная Экспедиционная Компания',
-    description: 'Геологоразведочная компания полного цикла. 18+ лет работы в Арктике и Сибири.',
+    description: 'Геологоразведочная компания полного цикла. Работаем в Арктике и Сибири с 2008 года.',
     type: 'website',
     locale: 'ru_RU',
     siteName: 'Полярная Экспедиционная Компания',
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Полярная Экспедиционная Компания',
-    description: 'Геологоразведочная компания полного цикла. 18+ лет работы в Арктике и Сибири.',
+    description: 'Геологоразведочная компания полного цикла. Работаем в Арктике и Сибири с 2008 года.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -80,7 +81,7 @@ export default function RootLayout({
             {children}
           </LanguageProvider>
         </ThemeProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.VERCEL_ENV === 'production' && <Analytics />}
       </body>
     </LocalizedHtml>
   )

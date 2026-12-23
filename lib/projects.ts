@@ -22,14 +22,15 @@ export const workRegionDetails = {
 
 export type WorkRegion = keyof typeof workRegionDetails
 
-interface Project {
+export interface Project {
   id: number
+  slug: string
   title: string
   titleEn: string
   location: WorkRegion
   locationEn: string
   year: string
-  status: "completed" | "inProgress"
+  status?: "completed" | "inProgress"
   category: "gold" | "copper"
   categoryLabel: string
   categoryLabelEn: string
@@ -58,6 +59,7 @@ export const projects: Project[] = [
   {
     id: 1,
     title: "Марсианская",
+    slug: "marsianskaya",
     titleEn: "Marsianskaya",
     location: "Чукотский автономный округ",
     locationEn: "Chukotka Autonomous Okrug",
@@ -80,6 +82,7 @@ export const projects: Project[] = [
   {
     id: 2,
     title: "Оперативный",
+    slug: "operativny",
     titleEn: "Operativny",
     location: "Таймыр",
     locationEn: "Taimyr",
@@ -102,6 +105,7 @@ export const projects: Project[] = [
   {
     id: 3,
     title: "Невенрекан",
+    slug: "nevenrekan",
     titleEn: "Nevenrekan",
     location: "Магаданская область",
     locationEn: "Magadan Oblast",
@@ -124,6 +128,7 @@ export const projects: Project[] = [
   {
     id: 4,
     title: "Зеркальный",
+    slug: "zerkalny",
     titleEn: "Zerkalny",
     location: "Чукотский автономный округ",
     locationEn: "Chukotka Autonomous Okrug",
@@ -146,6 +151,7 @@ export const projects: Project[] = [
   {
     id: 5,
     title: "Быстринское",
+    slug: "bystrinskoye",
     titleEn: "Bystrinskoye",
     location: "Забайкальский край",
     locationEn: "Zabaykalsky Krai",
@@ -168,6 +174,7 @@ export const projects: Project[] = [
   {
     id: 6,
     title: "Встречная",
+    slug: "vstrechnaya",
     titleEn: "Vstrechnaya",
     location: "Забайкальский край",
     locationEn: "Zabaykalsky Krai",
@@ -190,6 +197,7 @@ export const projects: Project[] = [
   {
     id: 7,
     title: "Агынджа",
+    slug: "agyndzha",
     titleEn: "Agyndzha",
     location: "Республика Саха (Якутия)",
     locationEn: "Sakha Republic (Yakutia)",
@@ -212,6 +220,7 @@ export const projects: Project[] = [
   {
     id: 8,
     title: "Майницкая",
+    slug: "maynitskaya",
     titleEn: "Maynitskaya",
     location: "Чукотский автономный округ",
     locationEn: "Chukotka Autonomous Okrug",
@@ -234,6 +243,7 @@ export const projects: Project[] = [
   {
     id: 9,
     title: "Вилюйская",
+    slug: "vilyuyskaya",
     titleEn: "Vilyuyskaya",
     location: "Чукотский автономный округ",
     locationEn: "Chukotka Autonomous Okrug",
@@ -256,6 +266,7 @@ export const projects: Project[] = [
   {
     id: 10,
     title: "Озерная",
+    slug: "ozernaya",
     titleEn: "Ozernaya",
     location: "Камчатский край",
     locationEn: "Kamchatka Krai",
@@ -278,6 +289,7 @@ export const projects: Project[] = [
   {
     id: 11,
     title: "Прогнозное",
+    slug: "prognoznoye",
     titleEn: "Prognoznoye",
     location: "Магаданская область",
     locationEn: "Magadan Oblast",
@@ -300,6 +312,7 @@ export const projects: Project[] = [
   {
     id: 12,
     title: "Игарка",
+    slug: "igarka",
     titleEn: "Igarka",
     location: "Красноярский край",
     locationEn: "Krasnoyarsk Krai",
@@ -322,6 +335,7 @@ export const projects: Project[] = [
   {
     id: 13,
     title: "Валунный",
+    slug: "valunny",
     titleEn: "Valunny",
     location: "Чукотский автономный округ",
     locationEn: "Chukotka Autonomous Okrug",
@@ -344,6 +358,7 @@ export const projects: Project[] = [
   {
     id: 14,
     title: "Центрально-Бургахчанская",
+    slug: "central-burgachchanskaya",
     titleEn: "Central-Burgachchanskaya",
     location: "Чукотский автономный округ",
     locationEn: "Chukotka Autonomous Okrug",
@@ -366,11 +381,11 @@ export const projects: Project[] = [
   {
     id: 15,
     title: "Ольчинская",
+    slug: "olchinskaya",
     titleEn: "Olchinskaya",
     location: "Магаданская область",
     locationEn: "Magadan Oblast",
-    year: "2026-2027",
-    status: "completed",
+    year: "2026–2027",
     category: "gold",
     categoryLabel: "Золото",
     categoryLabelEn: "Gold",
@@ -388,11 +403,11 @@ export const projects: Project[] = [
   {
     id: 16,
     title: "Лора",
+    slug: "lora",
     titleEn: "Lora",
     location: "Магаданская область",
     locationEn: "Magadan Oblast",
-    year: "2026-2027",
-    status: "completed",
+    year: "2026–2027",
     category: "gold",
     categoryLabel: "Золото",
     categoryLabelEn: "Gold",
@@ -410,10 +425,11 @@ export const projects: Project[] = [
   {
     id: 17,
     title: "Широтные",
+    slug: "shirotnye",
     titleEn: "Shirotnye",
     location: "Красноярский край",
     locationEn: "Krasnoyarsk Krai",
-    year: "2026-2027",
+    year: "2026–2027",
     status: "inProgress",
     category: "gold",
     categoryLabel: "Золото",
@@ -432,10 +448,11 @@ export const projects: Project[] = [
   {
     id: 18,
     title: "Извилистое",
+    slug: "izvilistoe",
     titleEn: "Izvilistoe",
     location: "Красноярский край",
     locationEn: "Krasnoyarsk Krai",
-    year: "2026-2027",
+    year: "2026–2027",
     status: "inProgress",
     category: "gold",
     categoryLabel: "Золото",
@@ -454,6 +471,7 @@ export const projects: Project[] = [
   {
     id: 19,
     title: "Чёрное",
+    slug: "chernoye",
     titleEn: "Chernoye",
     location: "Хабаровский край",
     locationEn: "Khabarovsk Krai",
@@ -476,6 +494,7 @@ export const projects: Project[] = [
   {
     id: 20,
     title: "Мезозойская",
+    slug: "mesozoiskaya",
     titleEn: "Mesozoiskaya",
     location: "Республика Саха (Якутия)",
     locationEn: "Sakha Republic (Yakutia)",
@@ -498,6 +517,7 @@ export const projects: Project[] = [
   {
     id: 21,
     title: "Кекура",
+    slug: "kekura",
     titleEn: "Kekura",
     location: "Чукотский автономный округ",
     locationEn: "Chukotka Autonomous Okrug",

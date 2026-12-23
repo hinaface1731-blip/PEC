@@ -4,19 +4,19 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --bg: #f8fafc;
+  --bg: #f7f8f8;
   --bg2: #ffffff;
   --bg3: #f1f5f9;
-  --border: rgba(0, 0, 0, 0.06);
+  --border: rgba(0, 0, 0, 0.13);
   --border2: rgba(0, 0, 0, 0.1);
-  --text: #0b0e12;
+  --text: #171a1d;
   --muted: #475569;
-  --muted2: #64748b;
-  --accent: #f97316;
+  --muted2: #515b64;
+  --accent: #ff6b00;
   --accent-h: #ea580c;
   --accent-text: #a53c07;
   --accent-glow: rgba(249, 115, 22, 0.08);
-  --radius: 16px;
+  --radius: 8px;
   --nav-h: 78px;
 
   --background: var(--bg);
@@ -26,7 +26,7 @@
   --popover: var(--bg2);
   --popover-foreground: var(--text);
   --primary: var(--accent);
-  --primary-foreground: #0b0e12;
+  --primary-foreground: #171a1d;
   --secondary: var(--bg3);
   --secondary-foreground: var(--text);
   --muted-bg: var(--bg3);
@@ -107,7 +107,7 @@
 
 /* Custom component styles */
 .btn {
-  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-medium transition-all duration-200;
+  @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md font-medium transition-all duration-200;
 }
 
 .btn-primary {
@@ -167,191 +167,8 @@
 }
 
 .container {
-  @apply max-w-7xl mx-auto;
+  @apply max-w-[1400px] mx-auto;
 }
 
-.stats-grid {
-  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
-}
-
-.stat-num {
-  @apply text-4xl lg:text-5xl font-bold text-[var(--accent)] font-[family-name:var(--font-heading)] tracking-tight;
-}
-
-.stat-label {
-  @apply text-[var(--muted)] mt-2;
-}
-
-/* Gradient border effect for cards */
-.card-gradient {
-  position: relative;
-  background: var(--bg2);
-  border-radius: var(--radius);
-}
-
-.card-gradient::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
-  padding: 1px;
-  background: linear-gradient(135deg, var(--border2), transparent 50%);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Scroll snap for full section view */
-html {
-  scroll-padding-top: var(--nav-h);
-}
-
-html:not([data-scroll-behavior]) {
-  scroll-behavior: smooth;
-}
-
-/* Optional: enable scroll-snap on main container */
-.scroll-snap-container {
-  scroll-snap-type: y proximity;
-}
-
-.scroll-snap-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
-}
-
-/* Enhanced card styles like polar reference */
-.card-enhanced {
-  background: linear-gradient(145deg, var(--bg3), var(--bg2)) padding-box,
-              linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(249, 115, 22, 0.03)) border-box;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-}
-
-.card-enhanced:hover {
-  border-color: rgba(249, 115, 22, 0.65);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 20px rgba(249, 115, 22, 0.1);
-}
-
-/* Service card toggle animation */
-.service-card .service-details {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
-  opacity: 0;
-}
-
-.service-card.open .service-details {
-  max-height: 500px;
-  opacity: 1;
-}
-
-/* Stats with gradient bg */
-.stats-banner {
-  background: var(--bg2);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-/* Trust/clients bar */
-.trust-bar {
-  background: var(--bg2);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.trust-logos img {
-  max-height: 28px;
-  max-width: 90px;
-  width: auto;
-  object-fit: contain;
-  opacity: 0.55;
-  filter: grayscale(1);
-  transition: opacity 0.2s, filter 0.2s;
-}
-
-.dark .trust-logos img {
-  filter: grayscale(1) brightness(2);
-}
-
-.trust-logos img:hover {
-  opacity: 0.85;
-  filter: grayscale(0);
-}
-
-/* Section title styling */
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(249, 115, 22, 0.12);
-  border: 1px solid rgba(249, 115, 22, 0.3);
-  border-radius: 999px;
-  padding: 0.35rem 1rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1.5rem;
-}
-
-/* Hero improvements */
-.hero-gradient-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgba(10, 12, 15, 0.3) 0%,
-    rgba(10, 12, 15, 0.45) 50%,
-    rgba(10, 12, 15, 0.85) 100%
-  );
-}
-
-.hero-grid-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.03;
-  background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 80px 80px;
-}
-
-/* Footer enhanced */
-.footer-enhanced {
-  background: var(--bg2);
-  border-top: 1px solid var(--border);
-}
-
-/* Project card styles */
-.project-card {
-  background: linear-gradient(145deg, var(--bg2), var(--bg)) padding-box,
-              linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(249, 115, 22, 0.03)) border-box;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-}
-
-.project-card:hover {
-  border-color: rgba(249, 115, 22, 0.65);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 20px rgba(249, 115, 22, 0.1);
-}
-
-.project-card:hover .project-img img {
-  transform: scale(1.05);
-}
-
-.project-img img {
-  transition: transform 0.4s;
-}
-
-/* Hide scrollbar for carousel */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
+html {scroll-padding-top: calc(var(--nav-h) + 1rem)}
+.hide-scrollbar::-webkit-scrollbar {display:none}

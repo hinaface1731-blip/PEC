@@ -6,23 +6,14 @@ import { useLanguage } from './language-provider'
 import { Phone, Mail, MapPin } from 'lucide-react'
 import { engineeringSroMembership } from '@/lib/company-licenses'
 
-const services = [
-  { href: '/services/geological', ru: 'Геологические работы', en: 'Geological Services' },
-  { href: '/services/geophysics', ru: 'Геофизические работы', en: 'Geophysical Services' },
-  { href: '/services/drilling', ru: 'Буровые работы', en: 'Drilling Services' },
-  { href: '/services/mining', ru: 'Горные работы', en: 'Mining Services' },
-  { href: '/services/survey', ru: 'Маркшейдерские работы', en: 'Mine Surveying' },
-  { href: '/services/logistics', ru: 'Логистика и снабжение', en: 'Logistics & Supply' },
-  { href: '/services/lab', ru: 'Лабораторные исследования', en: 'Laboratory Testing' },
-  { href: '/services/consulting', ru: 'Проектирование и консалтинг', en: 'Exploration Design & Consulting' },
-  { href: '/services/ecology', ru: 'Экология и рекультивация', en: 'Environmental Services & Reclamation' },
-]
+import { services } from '@/lib/services'
 
 const company = [
   { href: '/about', ru: 'О компании', en: 'About Us' },
   { href: '/investors', ru: 'Инвесторам', en: 'Investors' },
   { href: '/projects', ru: 'Проекты', en: 'Projects' },
   { href: '/equipment', ru: 'Техника', en: 'Equipment' },
+  { href: '/career', ru: 'Карьера', en: 'Careers' },
   { href: '/contacts', ru: 'Контакты', en: 'Contacts' },
 ]
 
@@ -31,10 +22,10 @@ export function Footer() {
 
   return (
     <footer className="bg-[var(--bg2)] border-t border-[var(--border)]">
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="shell py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Logo & Description - колонка 1 */}
-          <div className="space-y-1">
+          <div className="space-y-4">
             <Link href="/" className="inline-block">
               <Logo variant="full" alt={t('Полярная Экспедиционная Компания', 'Polar Expedition Company')} />
             </Link>
@@ -62,9 +53,9 @@ export function Footer() {
 
           {/* Services - колонка 2 */}
           <div>
-            <h4 className="font-semibold text-[var(--text)] mb-4">
+            <h2 className="font-semibold text-[var(--text)] mb-4">
               {t('Услуги', 'Services')}
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {services.map((service) => (
                 <li key={service.href}>
@@ -72,7 +63,7 @@ export function Footer() {
                     href={service.href}
                     className="text-sm text-[var(--muted)] hover:text-accent-foreground transition-colors"
                   >
-                    {t(service.ru, service.en)}
+                    {t(service.titleRu, service.titleEn)}
                   </Link>
                 </li>
               ))}
@@ -81,17 +72,17 @@ export function Footer() {
 
           {/* Company - колонка 3 */}
           <div>
-            <h4 className="font-semibold text-[var(--text)] mb-4">
+            <h2 className="font-semibold text-[var(--text)] mb-4">
               {t('Компания', 'Company')}
-            </h4>
+            </h2>
             <ul className="space-y-2">
-              {company.map((item) => (
-                <li key={item.href}>
+              {company.map(({ href, ru, en }) => (
+                <li key={href}>
                   <Link
-                    href={item.href}
+                    href={href}
                     className="text-sm text-[var(--muted)] hover:text-accent-foreground transition-colors"
                   >
-                    {t(item.ru, item.en)}
+                    {t(ru, en)}
                   </Link>
                 </li>
               ))}
@@ -100,9 +91,9 @@ export function Footer() {
 
           {/* Licenses - колонка 4 */}
           <div>
-            <h4 className="font-semibold text-[var(--text)] mb-4">
+            <h2 className="font-semibold text-[var(--text)] mb-4">
               {t('Лицензии и допуски', 'Licenses & Permits')}
-            </h4>
+            </h2>
             <ul className="space-y-2">
               <li>
                 <a

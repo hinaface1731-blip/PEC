@@ -74,35 +74,35 @@ const data: ServicePageData = {
   
   steps: [
     {
-      image: '/images/work-stage-illustrations/lab.webp',
+      image: '/images/site/lab-analysis.jpg',
       titleRu: 'Приёмка проб',
       titleEn: 'Sample Reception',
       descRu: 'Регистрация, взвешивание, сушка, маркировка',
       descEn: 'Registration, weighing, drying, labeling',
     },
     {
-      image: '/images/work-stage-illustrations/preparation.webp',
+      image: '/images/site/sample-intake.jpg',
       titleRu: 'Пробоподготовка',
       titleEn: 'Sample Preparation',
       descRu: 'Дробление, истирание, квартование, отбор навесок',
       descEn: 'Crushing, grinding, splitting, aliquot selection',
     },
     {
-      image: '/images/work-stage-illustrations/microscopy.webp',
+      image: '/images/site/rock-samples.jpg',
       titleRu: 'Анализ',
       titleEn: 'Analysis',
       descRu: 'Выполнение определений согласно методикам',
       descEn: 'Determinations according to methods',
     },
     {
-      image: '/images/work-stage-illustrations/core.webp',
+      image: '/images/site/core-logging.jpg',
       titleRu: 'Контроль качества',
       titleEn: 'Quality Control',
       descRu: 'Внутренний и внешний контроль, CRM, дубликаты',
       descEn: 'Internal and external control, CRM, duplicates',
     },
     {
-      image: '/images/work-stage-illustrations/reporting.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Отчётность',
       titleEn: 'Reporting',
       descRu: 'Выдача протоколов, сертификатов, цифровых данных',

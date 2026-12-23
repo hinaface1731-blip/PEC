@@ -55,11 +55,16 @@ export interface MapPoint {
   title: string
   color: string
   size?: number
+  onSelect?: () => void
   label?: string
 }
 
-export function createMarkerElement({ title, color, size = 24, label }: MapPoint): HTMLDivElement {
-  const el = document.createElement('div')
+export function createMarkerElement({ title, color, size = 24, label,onSelect }: MapPoint): HTMLElement {
+  const el = document.createElement(onSelect?'button':'div')
+  if(onSelect){
+    el.setAttribute('aria-label',title+' · '+label)
+    el.addEventListener('click',onSelect)
+  }
   Object.assign(el.style, {
     width: `${size}px`,
     height: `${size}px`,

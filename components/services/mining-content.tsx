@@ -1,7 +1,7 @@
 'use client'
 
 import { ServicePageTemplate } from './service-page-template'
-import { Pickaxe, Truck, HardHat, AlertTriangle, Drill, Zap, Shield, Wrench } from 'lucide-react'
+import { Pickaxe, Truck } from 'lucide-react'
 import type { ServicePageData } from '@/components/services/service-page-template'
 
 const data: ServicePageData = {
@@ -53,35 +53,35 @@ const data: ServicePageData = {
   
   steps: [
     {
-      image: '/images/work-stage-illustrations/planning.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Планирование',
       titleEn: 'Planning',
       descRu: 'Разработка проекта горных работ, расчёт объёмов, выбор техники',
       descEn: 'Mining project design, volume calculation, equipment selection',
     },
     {
-      image: '/images/work-stage-illustrations/field.webp',
+      image: '/images/site/geologists-outcrop.jpg',
       titleRu: 'Подготовка участка',
       titleEn: 'Site Preparation',
       descRu: 'Расчистка территории, снятие плодородного слоя, устройство подъездных путей',
       descEn: 'Site clearing, topsoil removal, access road construction',
     },
     {
-      image: '/images/work-stage-illustrations/mining.webp',
+      image: '/images/site/excavator.jpg',
       titleRu: 'Вскрышные работы',
       titleEn: 'Overburden',
       descRu: 'Удаление вскрышных пород, формирование уступов, создание рабочей площадки',
       descEn: 'Overburden removal, bench formation, work platform creation',
     },
     {
-      image: '/images/work-stage-illustrations/haulage.webp',
+      image: '/images/site/bulldozer-chukotka.jpg',
       titleRu: 'Добычные работы',
       titleEn: 'Mining',
       descRu: 'Буровзрывные работы, экскавация, погрузка и транспортировка',
       descEn: 'Drilling and blasting, excavation, loading and hauling',
     },
     {
-      image: '/images/work-stage-illustrations/reclamation.webp',
+      image: '/images/site/reclamation.jpg',
       titleRu: 'Заключительный этап',
       titleEn: 'Final Stage',
       descRu: 'Рекультивация нарушенных земель, сдача участка, отчётная документация',

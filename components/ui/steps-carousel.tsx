@@ -20,7 +20,7 @@ export function StepsCarousel({ steps, t }: StepsCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const currentStep = steps[currentIndex]
   const image = currentStep.image
-  const isIllustration = image.startsWith('/images/work-stage-illustrations/')
+  const isIllustration = image.includes('illustrations/')
   const isTechnical = /^\/images\/(results|methods|stages)\//.test(image)
 
   return (

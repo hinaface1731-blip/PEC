@@ -1,7 +1,7 @@
 'use client'
 
 import { ServicePageTemplate } from './service-page-template'
-import { Drill, Droplets, Compass, Thermometer, Ruler, Wrench } from 'lucide-react'
+import { Drill, Droplets, Wrench } from 'lucide-react'
 import type { ServicePageData } from '@/components/services/service-page-template'
 
 const data: ServicePageData = {
@@ -9,12 +9,12 @@ const data: ServicePageData = {
   titleRu: 'Буровые работы',
   titleEn: 'Drilling Services',
   descRu: 'Полный комплекс буровых работ для геологоразведки: колонковое бурение с высоким выходом керна, гидрогеологические и инженерные скважины.',
-  descEn: 'Full range of drilling services for geological exploration: core drilling with high recovery, rotary drilling, hydrogeological and engineering wells.',
+  descEn: 'Full range of drilling services for geological exploration: diamond core drilling with high recovery, rotary drilling, hydrogeological and engineering wells.',
   heroImage: '/images/service-photos/drilling-rig.webp',
   introPhoto: {
     src: '/images/project_taymyr.jpg',
-    altRu: 'Буровая бригада у установки зимой',
-    altEn: 'A drilling crew working at a rig in winter',
+    altRu: 'Буровая установка на закате',
+    altEn: 'Drilling rig at sunset',
   },
   introRu:
     'Колонковое бурение на твёрдые полезные ископаемые с отбором керна, в том числе в условиях Арктики и Крайнего Севера. Работаем станками разных классов, от лёгких мобильных до установок для глубоких скважин. Бурение сопровождаем геологической документацией и опробованием керна, инклинометрией и каротажем. Заказчик получает не только метраж, но и данные, готовые к интерпретации.',
@@ -76,35 +76,35 @@ const data: ServicePageData = {
   
   steps: [
     {
-      image: '/images/work-stage-illustrations/planning.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Проектирование',
       titleEn: 'Project Design',
       descRu: 'Разработка ГТН, выбор конструкции скважин, расчёт параметров',
       descEn: 'Technical design, well construction selection, parameter calculation',
     },
     {
-      image: '/images/work-stage-illustrations/logistics.webp',
+      image: '/images/site/helicopter-loading.jpg',
       titleRu: 'Мобилизация',
       titleEn: 'Mobilization',
       descRu: 'Доставка оборудования, монтаж буровой установки',
       descEn: 'Equipment delivery, drilling rig installation',
     },
     {
-      image: '/images/work-stage-illustrations/drilling.webp',
+      image: '/images/site/drilling-winter.jpg',
       titleRu: 'Бурение',
       titleEn: 'Drilling',
       descRu: 'Проходка скважины с отбором керна и контролем параметров',
       descEn: 'Well drilling with core recovery and parameter monitoring',
     },
     {
-      image: '/images/work-stage-illustrations/core.webp',
+      image: '/images/site/core-logging.jpg',
       titleRu: 'Документация керна',
       titleEn: 'Core Documentation',
       descRu: 'Геологическая документация, маркировка, фотографирование',
       descEn: 'Geological documentation, marking, photography',
     },
     {
-      image: '/images/work-stage-illustrations/reporting.webp',
+      image: '/images/site/core-boxes.jpg',
       titleRu: 'Завершение работ',
       titleEn: 'Completion',
       descRu: 'Каротаж, тампонаж, ликвидация или обустройство скважины',

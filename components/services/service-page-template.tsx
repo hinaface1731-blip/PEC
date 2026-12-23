@@ -1,5 +1,6 @@
 'use client'
 
+import {projectPath} from '@/lib/portfolio'
 import Image from 'next/image'
 import { FallbackImage } from '@/components/ui/fallback-image'
 import Link from '@/components/localized-link'
@@ -107,7 +108,7 @@ export function ServicePageTemplate({ data, topSection, afterHero }: ServicePage
             style={{ objectPosition: 'center 50%' }}
           />
         </div>
-        <div className="container relative z-10 mx-auto px-4">
+        <div className="shell relative z-10">
           <div className="hero-text-shadow max-w-3xl">
             <div className="flex items-center gap-2 text-white/80 mb-4 flex-wrap">
               <Link href="/" className="hover:text-white transition-colors">
@@ -130,15 +131,16 @@ export function ServicePageTemplate({ data, topSection, afterHero }: ServicePage
             <p className="text-xl text-white/90 leading-relaxed">
               {t(data.descRu, data.descEn)}
             </p>
+            <Link href="/contacts#brief" className="action mt-7">{t('Обсудить проект','Discuss a project')} ↗</Link>
           </div>
         </div>
         {data.heroPhotoAuthor && <ProjectPhotoCredit author={data.heroPhotoAuthor} />}
       </section>
       {afterHero}
       {introParagraphs.length > 0 && (
-        <section className="bg-linear-to-b from-card to-background px-4 py-10 sm:px-8 sm:py-14 lg:py-16">
-          <div className="container mx-auto">
-            <div className="grid items-center gap-6 rounded-2xl border border-border bg-card p-5 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10">
+        <section className="paper py-10 sm:py-14 lg:py-16">
+          <div className="shell">
+            <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-10">
               <div className="max-w-3xl space-y-4 text-base leading-relaxed text-foreground sm:text-lg sm:leading-relaxed">
                 <div aria-hidden="true" className="h-1 w-10 rounded-full bg-[var(--accent)]" />
                 {introParagraphs.map((paragraph, index) => (
@@ -165,28 +167,22 @@ export function ServicePageTemplate({ data, topSection, afterHero }: ServicePage
       {topSection && topSection}
 
       {/* Methods */}
-      <section className="section">
-        <div className="container mx-auto">
-          <div className="text-center mb-12">
+      <section className="block-space">
+        <div className="shell">
+          <div className="mb-10">
             <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text)] mb-4">
               {t(data.sectionTitleRu || 'Что входит в услугу', data.sectionTitleEn || 'What the Service Includes')}
             </h2>
-            <p className="text-[var(--muted)] max-w-2xl mx-auto">
+            <p className="text-[var(--muted)] max-w-2xl">
               {t(data.sectionDescRu || 'Полный комплекс геологоразведочных работ — от проектирования до защиты запасов', data.sectionDescEn || 'Full range of exploration services — from design to reserve approval')}
             </p>
           </div>
 
           {data.methodsGroups ? (
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="method-rows">
               {data.methodsGroups.map((group, idx) => (
-                <div key={idx} className="card group min-w-0 w-full lg:w-[calc((100%_-_3rem)/3)]">
-                  <div className="w-14 h-14 rounded-2xl bg-[var(--accent-glow)] flex items-center justify-center mb-5">
-                    {group.icon ? (
-                      <group.icon className="w-7 h-7 text-accent-foreground" />
-                    ) : (
-                      <span className="text-2xl">📌</span>
-                    )}
-                  </div>
+                <div key={idx} className="method-line">
+                  <span className="number">{String(idx+1).padStart(2,'0')}</span>
                   <h3 className="text-xl font-semibold text-[var(--text)] mb-4">
                     {t(group.titleRu, group.titleEn)}
                   </h3>
@@ -230,8 +226,8 @@ export function ServicePageTemplate({ data, topSection, afterHero }: ServicePage
       </section>
 
       {/* Process Steps */}
-      <section className="section bg-gradient-to-b from-[var(--bg)] to-[var(--bg2)]">
-        <div className="container mx-auto">
+      <section className="block-space bg-gradient-to-b from-[var(--bg)] to-[var(--bg2)]">
+        <div className="shell">
           <h2 className="mb-8 text-3xl font-bold text-[var(--text)] lg:text-4xl">
             {t('Этапы работ', 'Work Stages')}
           </h2>
@@ -243,8 +239,8 @@ export function ServicePageTemplate({ data, topSection, afterHero }: ServicePage
       </section>
 
       {/* Results */}
-      <section className="section bg-[var(--bg2)]" aria-labelledby="service-deliverables">
-        <div className="container mx-auto grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+      <section className="block-space bg-[var(--bg2)]" aria-labelledby="service-deliverables">
+        <div className="shell grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           <div>
             <h2 id="service-deliverables" className="text-3xl font-bold text-[var(--text)] lg:text-4xl">
               {t('Что получает заказчик', 'What You Receive')}
@@ -268,13 +264,13 @@ export function ServicePageTemplate({ data, topSection, afterHero }: ServicePage
       </section>
 
       {project && example && (
-        <section className="section">
-          <div className="container mx-auto">
+        <section className="block-space">
+          <div className="shell">
             <h2 className="mb-10 text-3xl font-bold text-[var(--text)]">
               {t('Пример проекта', 'Project Example')}
             </h2>
             <Link
-              href={`/projects#project-${project.id}`}
+              href={projectPath(project)}
               className="card group flex flex-col gap-8 focus-visible:outline-2 focus-visible:outline-[var(--accent)] lg:flex-row"
             >
               <div className="relative aspect-[5/3] w-full self-start overflow-hidden rounded-xl bg-muted lg:w-1/3 lg:shrink-0">
@@ -312,13 +308,13 @@ export function ServicePageTemplate({ data, topSection, afterHero }: ServicePage
       )}
 
       {/* Geography */}
-      <section className="section bg-[var(--bg2)]">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
+      <section className="block-space bg-[var(--bg2)]">
+        <div className="shell">
+          <div className="mb-10">
             <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text)] mb-4">
               {t('География работ', 'Work Geography')}
             </h2>
-            <p className="text-[var(--muted)] max-w-2xl mx-auto">
+            <p className="text-[var(--muted)] max-w-2xl">
               {t(
                 'Проекты в ключевых горнодобывающих регионах России',
                 'Projects in key mining regions of Russia'
@@ -328,11 +324,11 @@ export function ServicePageTemplate({ data, topSection, afterHero }: ServicePage
 
           <YandexMap points={regionPoints} center={regionPoints[0]?.coordinates ?? [100, 65]} zoom={4} fitPoints />
 
-          <div className="flex flex-wrap justify-center gap-3 mt-8">
+          <div className="flex flex-wrap gap-3 mt-8">
             {regions.map((region) => (
               <div
                 key={region.ru}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--bg3)] border border-[var(--border)]"
+                className="flex items-center gap-2 pr-4 py-2"
               >
                 <MapPin className="w-4 h-4 text-accent-foreground" />
                 <span className="text-sm text-[var(--text)]">{t(region.ru, region.en)}</span>

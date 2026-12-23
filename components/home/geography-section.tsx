@@ -1,76 +1,80 @@
 'use client'
-
+import { useState } from 'react'
 import { useLanguage } from '@/components/language-provider'
 import { YandexMap } from '@/components/yandex-map-v3'
-import { projectRegions } from '@/lib/projects'
+import { projectRegions, projects } from '@/lib/projects'
+import { projectPath, related } from '@/lib/portfolio'
+import Link from '@/components/localized-link'
 import type { MapPoint } from '@/lib/ymaps3'
-
-const bases = [
-  { 
-    ru: 'Красноярск', 
-    en: 'Krasnoyarsk', 
-    coordinates: [92.8524, 56.0084], 
-    type: 'headquarters', 
-    address: 'ул. Ленина, 84', 
-    phone: '+7 (391) 205-15-84' 
-  },
-  { 
-    ru: 'Хатанга', 
-    en: 'Khatanga', 
-    coordinates: [102.4722, 71.9806], 
-    type: 'base', 
-    address: 'ул. Полярная, 8', 
-    phone: '+7 (391) 205-15-85' 
-  },
-]
-
 export function GeographySection() {
   const { t } = useLanguage()
-
+  const [index, set] = useState(0)
+  const current = projectRegions[index]
+  const items = projects.filter((p) => p.location === current.ru)
+  const types = Array.from(new Set(items.flatMap(related)))
   const points: MapPoint[] = [
-    ...projectRegions.map((region) => ({
-      coordinates: region.coordinates,
-      title: t(region.ru, region.en),
-      color: '#e74c3c',
-      size: 32,
-      label: String(region.projectCount),
+    ...projectRegions.map((r, i) => ({
+      coordinates: r.coordinates,
+      title: t(r.ru, r.en),
+      label: String(r.projectCount),
+      size: 36,
+      color: i === index ? '#a23c00' : '#14232e',
+      onSelect: () => set(i),
     })),
-    ...bases.map((base) => ({
-      coordinates: base.coordinates as [number, number],
-      title: t(base.ru, base.en),
-      color: base.type === 'headquarters' ? '#2980b9' : '#3498db',
-    })),
+    {
+      coordinates: [92.867583, 56.013528],
+      title: t('Офис · Красноярск', 'Office · Krasnoyarsk'),
+      color: '#286e91',
+    },
+    { coordinates: [102.4722, 71.9806], title: t('База · Хатанга', 'Base · Khatanga'), color: '#286e91' },
   ]
-
   return (
-    <section className="section">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text)] mb-4">
-            {t('География работ', 'Where We Work')}
-          </h2>
-          <p className="text-[var(--muted)] max-w-2xl mx-auto">
-            {t('Проекты в ключевых горнодобывающих регионах России', 'Projects in key mining regions of Russia')}
+    <section className="shell block-space geography">
+      <div className="section-title">
+        <h2 className="heading">{t('География работ', 'Project areas')}</h2>
+        <p>
+          {t(
+            'Таймыр показан отдельно в составе Красноярского края. Точки обозначают территории, без привязки к скважинам.',
+            'Taimyr is listed separately within Krasnoyarsk Krai. Markers represent areas, not drill sites.',
+          )}
+        </p>
+      </div>
+      <div className="spread">
+        <div className="territories">
+          {projectRegions.map((r, i) => (
+            <button
+              key={r.ru}
+              aria-pressed={i === index}
+              onClick={() => {
+                set(i)
+                if (matchMedia('(max-width:899px)').matches)
+                  document.getElementById('selected-area')?.scrollIntoView({ block: 'nearest' })
+              }}
+            >
+              {t(r.ru, r.en)}
+              <span>{r.projectCount}</span>
+            </button>
+          ))}
+        </div>
+        <div id="selected-area" aria-live="polite">
+          <h3>{t(current.ru, current.en)}</h3>
+          <p className="fine">{types.map((s) => t(s.titleRu, s.titleEn)).join(' · ')}</p>
+          <div className="places">
+            {items.map((p) => (
+              <Link key={p.id} href={projectPath(p)}>
+                {t(p.title, p.titleEn)} ↗
+              </Link>
+            ))}
+          </div>
+          <p className="fine">
+            {t(
+              'Цифры — проекты в портфолио. Синие точки — офис в Красноярске и база в Хатанге.',
+              'Numbers count published projects. Blue markers locate our Krasnoyarsk office and Khatanga base.',
+            )}
           </p>
         </div>
-
-        <YandexMap points={points} center={[100, 65]} zoom={4} fitPoints height={550} className="mb-8" />
-
-        <div className="flex flex-wrap justify-center gap-6 mb-8">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-[#e74c3c]" />
-            <span className="text-sm text-[var(--text)]">{t('Регионы геологоразведки', 'Exploration regions')}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-[#2980b9]" />
-            <span className="text-sm text-[var(--text)]">{t('Головной офис', 'Headquarters')}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded-full bg-[#3498db]" />
-            <span className="text-sm text-[var(--text)]">{t('Производственная база', 'Production base')}</span>
-          </div>
-        </div>
       </div>
+      <YandexMap points={points} center={[112, 65]} fitPoints zoom={3} height={416} />
     </section>
   )
 }

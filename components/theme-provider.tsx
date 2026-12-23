@@ -1,44 +1,26 @@
 'use client'
-
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from 'react'
 type Theme = 'light' | 'dark'
-
-interface ThemeContextType {
-  theme: Theme
-  toggleTheme: () => void
+const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void } | undefined>(undefined)
+function subscribe(notify: () => void) {
+  const observer = new MutationObserver(notify)
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  return () => observer.disconnect()
 }
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
-
+const snapshot = (): Theme => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+const serverSnapshot = (): Theme => 'light'
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light')
-
-  // Класс на <html> уже выставлен скриптом в layout — синхронизируем с ним состояние
-  useEffect(() => {
-    setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light')
-  }, [])
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(newTheme)
+  const theme = useSyncExternalStore(subscribe, snapshot, serverSnapshot)
+  function toggleTheme() {
+    const dark = document.documentElement.classList.toggle('dark')
     try {
-      localStorage.setItem('pek-theme', newTheme)
+      localStorage.setItem('pek-theme', dark ? 'dark' : 'light')
     } catch {}
-    document.documentElement.classList.toggle('dark', newTheme === 'dark')
   }
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  )
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>
 }
-
 export function useTheme() {
   const context = useContext(ThemeContext)
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider')
-  }
+  if (!context) throw new Error('Missing ThemeProvider')
   return context
 }

@@ -12,6 +12,7 @@ export function Logo({ alt, priority, variant = 'navbar' }: LogoProps) {
   return (
     <Image
       src="/images/logo.png"
+      unoptimized
       alt={alt}
       width={isFull ? 200 : 175}
       height={isFull ? 80 : 70}

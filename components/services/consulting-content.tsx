@@ -17,9 +17,9 @@ const data: ServicePageData = {
     altEn: 'Specialists reviewing documents together',
   },
   introRu:
-    'Готовим проекты геологоразведочных работ: обоснование методики и объёмов, расчёт сроков и затрат, мероприятия по безопасности, графические приложения, и сопровождаем согласование. По результатам работ составляем отчёты с оценкой прогнозных ресурсов и подсчётом запасов (ГКЗ/ТКЗ), разрабатываем ТЭО кондиций, строим каркасные и блочные модели в Micromine и Surpac, готовим отчётность по стандартам JORC и CRIRSCO.',
+    'Готовим проекты геологоразведочных работ: обоснование методики и объёмов, расчёт сроков и затрат, мероприятия по безопасности, графические приложения, и сопровождаем согласование. По результатам работ составляем отчёты с оценкой прогнозных ресурсов и подсчётом запасов (ГКЗ/ТКЗ), разрабатываем ТЭО кондиций, строим каркасные и блочные модели в Micromine и Surpac. Формат отчётности согласуем с заказчиком.',
   introEn:
-    'We design exploration programs, justify the methods and scope, estimate schedules and costs, prepare safety measures and drawings, and support the approval process. Using the exploration results, we prepare reports with forecast resource assessments and reserve estimates for the state or territorial reserves commission (GKZ or TKZ), evaluate reserve estimation criteria, build wireframe and block models in Micromine and Surpac, and prepare reports under JORC and CRIRSCO standards.',
+    'We design exploration programs, justify the methods and scope, estimate schedules and costs, prepare safety measures and drawings, and support the approval process. Using the exploration results, we prepare reports with forecast resource assessments and reserve estimates for the state or territorial reserves commission (GKZ or TKZ), evaluate reserve estimation criteria, build wireframe and block models in Micromine and Surpac. We agree the reporting format with the client.',
 
   reverse: true,
   
@@ -37,7 +37,7 @@ const data: ServicePageData = {
     { ru: 'Блочное моделирование месторождений', en: 'Block modeling of deposits' },
     { ru: 'ТЭО кондиций для подсчёта запасов', en: 'Feasibility study for resource estimation' },
     { ru: 'Подсчёт запасов ГКЗ/ТКЗ', en: 'GKZ/TKZ resource estimation' },
-    { ru: 'Оценка ресурсов по стандартам JORC', en: 'JORC resource assessment' },
+    { ru: 'Оценка ресурсов по согласованному заданию', en: 'Mineral resource estimation' },
     { ru: 'Экспертиза геологических отчётов', en: 'Geological report review' },
     { ru: 'Аудит геологических данных', en: 'Geological data audit' },
     { ru: 'Due Diligence проектов', en: 'Project Due Diligence' },
@@ -70,7 +70,7 @@ const data: ServicePageData = {
       titleEn: 'Assessment & Expertise',
       icon: ClipboardCheck,
       methods: [
-        { ru: 'Оценка ресурсов по стандартам JORC', en: 'JORC resource assessment' },
+        { ru: 'Оценка ресурсов по согласованному заданию', en: 'Mineral resource estimation' },
         { ru: 'Экспертиза геологических отчётов', en: 'Geological report review' },
         { ru: 'Аудит геологических данных', en: 'Geological data audit' },
         { ru: 'Due Diligence проектов', en: 'Project Due Diligence' },
@@ -83,35 +83,35 @@ const data: ServicePageData = {
   
   steps: [
     {
-      image: '/images/work-stage-illustrations/signal.webp',
+      image: '/images/service-illustrations/survey-plan.webp',
       titleRu: 'Анализ данных',
       titleEn: 'Data Analysis',
       descRu: 'Сбор и верификация геологических данных, оценка качества',
       descEn: 'Collection and verification of geological data, quality assessment',
     },
     {
-      image: '/images/work-stage-illustrations/analysis.webp',
+      image: '/images/site/core-logging.jpg',
       titleRu: 'Геологическая модель',
       titleEn: 'Geological Model',
       descRu: 'Построение 3D геологической модели месторождения',
       descEn: '3D geological model construction',
     },
     {
-      image: '/images/work-stage-illustrations/block.webp',
+      image: '/images/site/survey-area.jpg',
       titleRu: 'Блочная модель',
       titleEn: 'Block Model',
       descRu: 'Интерполяция содержаний, оценка ресурсов',
       descEn: 'Grade interpolation, resource estimation',
     },
     {
-      image: '/images/work-stage-illustrations/planning.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Экономическая оценка',
       titleEn: 'Economic Assessment',
       descRu: 'ТЭО кондиций, оптимизация карьера/подземки',
       descEn: 'Feasibility study, pit/underground optimization',
     },
     {
-      image: '/images/work-stage-illustrations/reporting.webp',
+      image: '/images/service-illustrations/work-report.webp',
       titleRu: 'Защита запасов',
       titleEn: 'Resource Approval',
       descRu: 'Подготовка материалов ГКЗ, сопровождение защиты',

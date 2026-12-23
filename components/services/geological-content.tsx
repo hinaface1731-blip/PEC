@@ -72,35 +72,35 @@ const data: ServicePageData = {
   
   steps: [
     {
-      image: '/images/work-stage-illustrations/planning.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Подготовительный этап',
       titleEn: 'Preparation Stage',
       descRu: 'Анализ фондовых материалов, составление проекта работ, планирование маршрутов',
       descEn: 'Analysis of archival materials, work project preparation, route planning',
     },
     {
-      image: '/images/work-stage-illustrations/field.webp',
+      image: '/images/site/geologists-outcrop.jpg',
       titleRu: 'Полевые геологические работы',
       titleEn: 'Field Geological Work',
       descRu: 'Геологические маршруты, документация обнажений, отбор проб, закладка горных выработок',
       descEn: 'Geological routes, outcrop documentation, sampling, mine workings',
     },
     {
-      image: '/images/work-stage-illustrations/microscopy.webp',
+      image: '/images/site/rock-samples.jpg',
       titleRu: 'Лабораторные исследования',
       titleEn: 'Laboratory Testing',
       descRu: 'Петрография, минералогия, геохимические анализы проб',
       descEn: 'Petrography, mineralogy, geochemical analysis',
     },
     {
-      image: '/images/work-stage-illustrations/analysis.webp',
+      image: '/images/site/core-logging.jpg',
       titleRu: 'Камеральная обработка',
       titleEn: 'Office Processing',
       descRu: 'Построение карт, разрезов, 3D-моделей, интерпретация данных',
       descEn: 'Map construction, cross-sections, 3D models, data interpretation',
     },
     {
-      image: '/images/work-stage-illustrations/reporting.webp',
+      image: '/images/service-illustrations/work-report.webp',
       titleRu: 'Составление отчёта',
       titleEn: 'Report Preparation',
       descRu: 'Подготовка геологического отчёта по формам ГКЗ/ТКЗ, сдача отчётности',

@@ -1,7 +1,7 @@
 'use client'
 
 import { ServicePageTemplate } from './service-page-template'
-import { Truck, Plane, Ship, Warehouse, Fuel, Package, Map, Clock, CheckCircle2 } from 'lucide-react'
+import { Truck, Ship } from 'lucide-react'
 import type { ServicePageData } from '@/components/services/service-page-template'
 
 const data: ServicePageData = {
@@ -64,35 +64,35 @@ const data: ServicePageData = {
   
   steps: [
     {
-      image: '/images/work-stage-illustrations/planning.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Планирование',
       titleEn: 'Planning',
       descRu: 'Анализ потребностей, расчёт объёмов, выбор маршрутов и видов транспорта',
       descEn: 'Needs analysis, volume calculation, route and transport selection',
     },
     {
-      image: '/images/work-stage-illustrations/logistics.webp',
+      image: '/images/site/helicopter-loading.jpg',
       titleRu: 'Формирование грузов',
       titleEn: 'Cargo Consolidation',
       descRu: 'Сбор, упаковка, маркировка, консолидация грузов на базе',
       descEn: 'Collection, packaging, labeling, cargo consolidation at base',
     },
     {
-      image: '/images/work-stage-illustrations/transport.webp',
+      image: '/images/site/loading-crane.jpg',
       titleRu: 'Транспортировка',
       titleEn: 'Transportation',
       descRu: 'Доставка грузов всеми видами транспорта, экспедиционное сопровождение',
       descEn: 'Cargo delivery by all transport modes, expedition support',
     },
     {
-      image: '/images/work-stage-illustrations/camp.webp',
+      image: '/images/service-photos/logistics-camp.webp',
       titleRu: 'Складское хранение',
       titleEn: 'Warehousing',
       descRu: 'Приём, учёт, хранение, выдача грузов на объектах',
       descEn: 'Receiving, accounting, storage, cargo issuance at sites',
     },
     {
-      image: '/images/work-stage-illustrations/reporting.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Отчётность',
       titleEn: 'Reporting',
       descRu: 'Транспортные накладные, акты, товарные отчёты, закрытие документов',

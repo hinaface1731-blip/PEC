@@ -1,0 +1,77 @@
+export const services = [
+  {
+    image: '/images/site/stream-sampling.jpg',
+    href: '/services/geological',
+    titleRu: 'Геологические работы',
+    titleEn: 'Geological Services',
+    descRu:
+      'Геологическое картирование, поисковые маршруты, опробование, документация горных выработок и керна',
+    descEn:
+      'Geological mapping, prospecting traverses, sampling, and logging of mine workings and drill core',
+  },
+  {
+    image: '/images/geofiz_project.jpg',
+    href: '/services/geophysics',
+    titleRu: 'Геофизические работы',
+    titleEn: 'Geophysical Services',
+    descRu: 'АМТЗ, ТЭМ/ЗСБ, ВП-СГ, ЭТ-ВП, магниторазведка, каротаж скважин',
+    descEn:
+      'AMT, TEM, gradient-array induced polarization, resistivity and IP tomography, magnetic surveys, and borehole logging',
+  },
+  {
+    image: '/images/site/drilling-winter.jpg',
+    href: '/services/drilling',
+    titleRu: 'Буровые работы',
+    titleEn: 'Drilling Services',
+    descRu: 'Колонковое бурение, гидрогеологические и инженерные скважины',
+    descEn: 'Diamond core drilling, hydrogeological wells, and geotechnical boreholes',
+  },
+  {
+    image: '/images/site/trenching.jpg',
+    href: '/services/mining',
+    titleRu: 'Горные работы',
+    titleEn: 'Mining Services',
+    descRu: 'Проходка канав и шурфов, вскрышные работы, добычные работы, отработка россыпей',
+    descEn: 'Trenching and pitting, overburden removal, mining operations, placer mining',
+  },
+  {
+    image: '/images/site/gnss-tripod.jpg',
+    href: '/services/survey',
+    titleRu: 'Маркшейдерские работы',
+    titleEn: 'Mine Surveying',
+    descRu: 'GNSS-съёмка, тахеометрия, лазерное сканирование, аэрофотосъёмка с БПЛА',
+    descEn: 'GNSS surveying, total station work, laser scanning, UAV aerial photography',
+  },
+  {
+    image: '/images/site/helicopter-loading.jpg',
+    href: '/services/logistics',
+    titleRu: 'Логистика и снабжение',
+    titleEn: 'Logistics & Supply',
+    descRu: 'Доставка грузов в Арктику и Сибирь, экспедиционное сопровождение, снабжение удалённых объектов',
+    descEn: 'Freight delivery to the Arctic and Siberia, expedition support, and supply of remote sites',
+  },
+  {
+    image: '/images/site/lab-analysis.jpg',
+    href: '/services/lab',
+    titleRu: 'Лабораторные исследования',
+    titleEn: 'Laboratory Testing',
+    descRu: 'Пробоподготовка, рентгенофлуоресцентный анализ, минералогия, шлифы',
+    descEn: 'Sample preparation, XRF analysis, mineralogy, and thin-section studies',
+  },
+  {
+    image: '/images/service-illustrations/field-office.webp',
+    href: '/services/consulting',
+    titleRu: 'Проектирование и консалтинг',
+    titleEn: 'Exploration Design & Consulting',
+    descRu: 'ТЭО кондиций, подсчёт запасов, ГИС-моделирование, сопровождение лицензирования',
+    descEn: 'Studies on reserve estimation criteria, reserve estimates, GIS modeling, and licensing support',
+  },
+  {
+    image: '/images/site/reclamation.jpg',
+    href: '/services/ecology',
+    titleRu: 'Экология и рекультивация',
+    titleEn: 'Environmental Services & Reclamation',
+    descRu: 'ОВОС, экологический мониторинг, проекты рекультивации, ГЭЭ',
+    descEn: 'EIA, environmental monitoring, reclamation projects, state environmental review',
+  },
+]

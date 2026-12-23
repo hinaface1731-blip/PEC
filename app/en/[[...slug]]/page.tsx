@@ -4,6 +4,7 @@ import { localizedMetadata, sitePaths, type SitePath } from '@/lib/site-metadata
 const pages = {
   '/': () => import('@/app/page'),
   '/about': () => import('@/app/about/page'),
+  '/career': () => import('@/app/career/page'),
   '/contacts': () => import('@/app/contacts/page'),
   '/equipment': () => import('@/app/equipment/page'),
   '/investors': () => import('@/app/investors/page'),

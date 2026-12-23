@@ -1,3 +1,5 @@
+import { StatsSection } from '@/components/home/stats-section'
+import { CycleSection } from '@/components/home/cycle-section'
 import { localizedMetadata } from '@/lib/site-metadata'
 import { HeroSection } from '@/components/home/hero-section'
 import { ServicesSection } from '@/components/home/services-section'
@@ -12,7 +14,9 @@ export default function HomePage() {
   return (
     <PageLayout>
       <HeroSection />
+      <StatsSection />
       <ServicesSection />
+      <CycleSection />
       <ProjectsSection />
       <GeographySection />
       <LicensesSection />

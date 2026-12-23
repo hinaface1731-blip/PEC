@@ -1,7 +1,7 @@
 'use client'
 
 import { ServicePageTemplate } from './service-page-template'
-import { Leaf, Droplets, Mountain, Recycle, FileCheck, Building } from 'lucide-react'
+import { Leaf, Droplets, Recycle, FileCheck } from 'lucide-react'
 import type { ServicePageData } from '@/components/services/service-page-template'
 
 const data: ServicePageData = {
@@ -88,35 +88,35 @@ const data: ServicePageData = {
   
   steps: [
     {
-      image: '/images/work-stage-illustrations/water-sampling.webp',
+      image: '/images/service-photos/ecology-chernoye-water-sampling.webp',
       titleRu: 'Изыскания',
       titleEn: 'Surveys',
       descRu: 'Полевые работы, отбор проб, лабораторные исследования',
       descEn: 'Field work, sampling, laboratory research',
     },
     {
-      image: '/images/work-stage-illustrations/ecology.webp',
+      image: '/images/site/tundra-plants.jpg',
       titleRu: 'Оценка воздействия',
       titleEn: 'Impact Assessment',
       descRu: 'Разработка ОВОС, оценка рисков, мероприятия по снижению',
       descEn: 'EIA development, risk assessment, mitigation measures',
     },
     {
-      image: '/images/work-stage-illustrations/planning.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Проектирование',
       titleEn: 'Design',
       descRu: 'Проект рекультивации, ПЭМ, проект СЗЗ',
       descEn: 'Reclamation project, environmental measures, SPZ project',
     },
     {
-      image: '/images/work-stage-illustrations/reporting.webp',
+      image: '/images/service-illustrations/field-office.webp',
       titleRu: 'Согласование',
       titleEn: 'Approval',
       descRu: 'Прохождение ГЭЭ, согласование в Росприроднадзоре',
       descEn: 'State environmental review and approval by Rosprirodnadzor',
     },
     {
-      image: '/images/work-stage-illustrations/reclamation.webp',
+      image: '/images/site/reclamation.jpg',
       titleRu: 'Рекультивация',
       titleEn: 'Reclamation',
       descRu: 'Техническая и биологическая рекультивация, мониторинг',

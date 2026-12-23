@@ -1,229 +1,153 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { Target, Eye, Award, Users, TrendingUp, Shield, MapPin, Calendar } from "lucide-react"
-import { useLanguage } from "@/components/language-provider"
+'use client'
+import Image from 'next/image'
 import Link from '@/components/localized-link'
-import Image from "next/image"
-
-const milestones = [
-  { year: "2008", titleRu: "Основание компании", titleEn: "Company Foundation", descRu: "Создание Полярной Экспедиционной Компании", descEn: "Establishment of Polar Expedition Company" },
-  { year: "2009", titleRu: "Первый крупный контракт", titleEn: "First Major Contract", descRu: "Начало работы на золоторудных месторождениях", descEn: "Start of work at gold deposits" },
-  { year: "2010", titleRu: "Расширение географии", titleEn: "Geographic Expansion", descRu: "Выход на дальний восток и крайний север", descEn: "Expansion to Far East and Far North" },
-  { year: "2012", titleRu: "Собственная лаборатория", titleEn: "Own Laboratory", descRu: "Открытие аналитической лаборатории", descEn: "Opening of accredited analytical laboratory" },
-  { year: "2016", titleRu: "Международные стандарты", titleEn: "International Standards", descRu: "Сертификация по ISO 9001", descEn: "ISO 9001 certification" },
-  { year: "2020", titleRu: "Цифровизация", titleEn: "Digitalization", descRu: "Внедрение цифровых технологий и 3D-моделирования", descEn: "Implementation of digital technologies and 3D modeling" },
-  { year: "2024", titleRu: "Лидер отрасли", titleEn: "Industry Leader", descRu: "Более 20 выполненных проектов, 200+ сотрудников", descEn: "20+ completed projects, 200+ employees" }
+import { useLanguage } from '@/components/language-provider'
+import { LicensesSection } from '@/components/home/licenses-section'
+import { StatsSection } from '@/components/home/stats-section'
+const history = [
+  ['2008', 'Основание Полярной Экспедиционной Компании', 'Polar Expedition Company founded'],
+  ['2009', 'Начало работ на золоторудных месторождениях', 'First fieldwork at gold deposits'],
+  [
+    '2010',
+    'Первые экспедиции на Дальний Восток и Крайний Север',
+    'Field operations expand to the Russian Far East and Far North',
+  ],
+  ['2012', 'Открытие собственной аналитической лаборатории', 'In-house analytical laboratory opens'],
+  ['2020', 'Внедрение трёхмерного моделирования', 'Adoption of 3D modelling'],
 ]
-
-const values = [
-  {
-    icon: Shield,
-    titleRu: "Надежность",
-    titleEn: "Reliability",
-    descriptionRu: "Гарантируем качество работ и соблюдение сроков на каждом проекте",
-    descriptionEn: "We guarantee work quality and deadlines on every project"
-  },
-  {
-    icon: TrendingUp,
-    titleRu: "Инновации",
-    titleEn: "Innovation",
-    descriptionRu: "Постоянно внедряем новые технологии и методы исследований",
-    descriptionEn: "Constantly implementing new technologies and research methods"
-  },
-  {
-    icon: Users,
-    titleRu: "Профессионализм",
-    titleEn: "Professionalism",
-    descriptionRu: "Команда опытных специалистов с международной квалификацией",
-    descriptionEn: "Team of experienced specialists with international qualifications"
-  },
-  {
-    icon: Award,
-    titleRu: "Качество",
-    titleEn: "Quality",
-    descriptionRu: "Работа по международным стандартам JORC и NI 43-101",
-    descriptionEn: "Work in compliance with JORC and NI 43-101 international standards"
-  }
-]
-
 export function AboutContent() {
   const { t } = useLanguage()
-
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 bg-card overflow-hidden">
-        <div className="absolute inset-0">
+    <>
+      <article className="story">
+        <div className="shell opening spread">
+          <div>
+            <p className="eyebrow">{t('О компании', 'About PEC')}</p>
+            <h1 className="display">{t('Полярная Экспедиционная Компания', 'Polar Expedition Company')}</h1>
+            <p className="lead">
+              {t(
+                'С 2008 года мы ведём геологоразведку в Арктике, Сибири и на Дальнем Востоке. Проектируем работы, собираем полевые данные и готовим материалы для подсчёта и защиты запасов.',
+                'Since 2008 we have explored for minerals in the Arctic, Siberia and the Russian Far East. We design programmes, acquire field data and prepare reserve estimates for review.',
+              )}
+            </p>
+          </div>
           <Image
-            src="/images/company8.jpg"
-            alt={t('О компании', 'About the company')}
-            fill
+            src="/editorial/team.webp"
+            alt={t('Команда ПЭК в тундре', 'PEC crew in the tundra')}
             priority
-            className="object-cover"
-            sizes="100vw"
-            style={{ objectPosition: 'center 50%' }}
+            width={1900}
+            height={1425}
+            sizes="(min-width:900px) 48vw, 95vw"
           />
-          <div className="absolute inset-0 bg-black/40" />
         </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl"
-          >
-            <div className="flex items-center gap-2 text-white/80 mb-4">
-  <Link href="/" className="hover:text-white transition-colors">
-    {t('Главная', 'Home')}
-  </Link>
-  <span>/</span>
-  <span className="text-white">
-    {t('О компании', 'About')}
-  </span>
-</div>
-            
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              {t('Полярная Экспедиционная Компания', 'Polar Expedition Company')}
-            </h1>
-            
-            <p className="text-xl text-white/90 leading-relaxed">
-              {t(
-                'С 2008 года мы помогаем недропользователям открывать и осваивать месторождения полезных ископаемых в России.',
-                'Since 2008, we have been helping subsoil users discover and develop mineral deposits in Russia.'
-              )}
-            </p>
-          </motion.div>
+        <div className="paper">
+          <StatsSection />
         </div>
-      </section>
-
-      {/* Mission & Vision */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-card p-8 md:p-10 rounded-2xl border border-border"
-            >
-              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                <Target className="w-7 h-7 text-primary" />
-              </div>
-              <h2 className="font-display text-2xl font-bold text-foreground mb-4">
-                {t('Наша миссия', 'Our Mission')}
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
+        <section className="shell block-space spread">
+          <div>
+            <h2 className="heading">{t('История компании', 'Our history')}</h2>
+            <ol>
+              {history.map(([year, ru, en]) => (
+                <li key={year}>
+                  <b>{year}</b>
+                  {t(ru, en)}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <figure>
+            <Image
+              src="/editorial/sample.webp"
+              alt={t('Полевые специалисты за работой', 'Field specialists at work')}
+              width={1280}
+              height={853}
+              sizes="(min-width:900px) 46vw, 95vw"
+            />
+            <figcaption className="fine">
+              {t('Работа с пробами в поле', 'Sample handling in the field')}
+            </figcaption>
+          </figure>
+        </section>
+        <section className="cycle">
+          <div className="shell block-space">
+            <div className="section-title">
+              <h2 className="heading">{t('Экспедиции в Арктике', 'Arctic expeditions')}</h2>
+              <p>
                 {t(
-                  'Обеспечивать недропользователей достоверной геологической информацией для принятия обоснованных инвестиционных решений, применяя передовые технологии и международные стандарты качества.',
-                  'To provide subsoil users with reliable geological information for making informed investment decisions, applying advanced technologies and international quality standards.'
+                  'Сроки завоза зависят от сезона. На удалённых участках приходится заранее планировать доставку топлива, размещение людей и работу техники.',
+                  'Seasonal access determines supply schedules. Fuel deliveries, accommodation and equipment use all require advance planning at remote sites.',
                 )}
               </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-card p-8 md:p-10 rounded-2xl border border-border"
-            >
-              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                <Eye className="w-7 h-7 text-primary" />
+            </div>
+            <Image
+              className="panorama"
+              src="/editorial/field.webp"
+              width={2000}
+              height={1333}
+              sizes="(min-width:1500px) 1400px, 94vw"
+              alt={t('Буровая площадка на снегу', 'Drilling site in the snow')}
+            />
+            <div className="spread">
+              <div>
+                <h3>{t('Красноярск', 'Krasnoyarsk')}</h3>
+                <p>
+                  {t(
+                    'Головной офис компании находится на улице Ленина, 84. Здесь можно обсудить программу работ и передать техническое задание.',
+                    'Our head office is at 84 Lenina Street. Contact the team to discuss your work programme or submit a brief.',
+                  )}
+                </p>
               </div>
-              <h2 className="font-display text-2xl font-bold text-foreground mb-4">
-                {t('Наше видение', 'Our Vision')}
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                {t(
-                  'Стать ведущей геологоразведочной компанией России, признанной за инновационный подход, высокое качество работ и вклад в устойчивое развитие минерально-сырьевой базы региона.',
-                  'To become a leading exploration company in Russia, recognized for its innovative approach, high quality of work and contribution to the sustainable development of the region\'s mineral resource base.'
-                )}
-              </p>
-            </motion.div>
+              <div>
+                <h3>{t('Хатанга', 'Khatanga')}</h3>
+                <p>
+                  {t(
+                    'Производственная база на улице Полярной, 8. Через Хатангу идёт снабжение экспедиций на Таймыре.',
+                    'The operations base at 8 Polyarnaya Street supports supply runs to expeditions on the Taimyr Peninsula.',
+                  )}
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="py-20 bg-card">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-              {t('Наши ценности', 'Our Values')}
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+        </section>
+        <section className="shell block-space spread">
+          <Image
+            src="/editorial/camp.webp"
+            alt={t('Полевой лагерь на закате', 'Field camp at sunset')}
+            width={1400}
+            height={934}
+            sizes="(min-width:900px) 46vw, 95vw"
+          />
+          <div>
+            <h2 className="heading">{t('Люди и техника', 'Crews and equipment')}</h2>
+            <p className="lead">
               {t(
-                'Принципы, которыми мы руководствуемся в каждом проекте',
-                'The principles we follow in every project'
+                'Геологи и геофизики намечают участки для проверки. Буровые и горные бригады вскрывают разрез, маркшейдеры определяют положение выработок. Пробы поступают в лабораторию, а результаты возвращаются геологам для построения модели.',
+                'Geologists and geophysicists identify targets. Drilling and trenching expose the section, surveyors locate workings, and the laboratory analyses samples. Geologists use the results to refine the model.',
               )}
             </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value, index) => {
-              const Icon = value.icon
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-background p-6 rounded-2xl border border-border text-center"
-                >
-                  <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-7 h-7 text-primary" />
-                  </div>
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-2">
-                    {t(value.titleRu, value.titleEn)}
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    {t(value.descriptionRu, value.descriptionEn)}
-                  </p>
-                </motion.div>
-              )
-            })}
+            <h3>{t('Безопасность и экология', 'Safety and environment')}</h3>
+            <p>
+              {t(
+                'Меры безопасности закладываем в проект работ. В программу экологического мониторинга могут входить отбор проб почвы и воды, оценка воздействия и подготовка проекта рекультивации.',
+                'Safety measures form part of the exploration design. Environmental work can include soil and water sampling, impact assessment and reclamation planning.',
+              )}
+            </p>
+            <div className="index-links mt-8">
+              {[
+                ['/projects', 'Наши проекты', 'Projects'],
+                ['/equipment', 'Техника', 'Equipment'],
+                ['/career', 'Работа в компании', 'Careers'],
+                ['/contacts#brief', 'Обсудить проект', 'Discuss a project'],
+              ].map(([href, ru, en]) => (
+                <Link key={href} href={href}>
+                  {t(ru, en)} ↗
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-16 bg-primary">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { value: "18+", labelRu: "Лет опыта", labelEn: "Years of experience" },
-              { value: "200+", labelRu: "Сотрудников", labelEn: "Employees" },
-              { value: "20+", labelRu: "Проектов", labelEn: "Projects" },
-              { value: "8", labelRu: "Регионов работы", labelEn: "Regions of operation" }
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="text-center"
-              >
-                <div className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-primary-foreground/80">
-                  {t(stat.labelRu, stat.labelEn)}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-    
-    </div>
+        </section>
+      </article>
+      <LicensesSection />
+    </>
   )
 }
