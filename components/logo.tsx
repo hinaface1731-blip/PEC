@@ -1,22 +1,17 @@
-import Image from 'next/image'
+'use client'
 
-interface LogoProps {
-  alt: string
-  priority?: boolean
-  variant?: 'navbar' | 'full'
-}
+import { Snowflake } from 'lucide-react'
+import { useLanguage } from './language-provider'
 
-export function Logo({ alt, priority, variant = 'navbar' }: LogoProps) {
-  const isFull = variant === 'full'
+export function Logo() {
+  const { t } = useLanguage()
 
   return (
-    <Image
-      src="/images/logo.png"
-      alt={alt}
-      width={isFull ? 200 : 150}
-      height={isFull ? 80 : 60}
-      priority={priority}
-      className="h-auto max-w-full object-contain dark:brightness-0 dark:invert"
-    />
+    <>
+      <Snowflake aria-hidden="true" className="w-8 h-8 text-[var(--accent)]" />
+      <span className="font-[family-name:var(--font-heading)] font-semibold text-xl tracking-tight">
+        {t('ПЭК', 'PEC')}
+      </span>
+    </>
   )
 }

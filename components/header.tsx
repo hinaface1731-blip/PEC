@@ -119,8 +119,8 @@ export function Header() {
     <header className="sticky top-0 z-50 h-[78px] border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-xl">
       <nav className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-3">
         {/* Logo */}
-        <Link href="/" className="flex min-w-0 justify-self-start items-center gap-2">
-          <Logo alt={t('Полярная Экспедиционная Компания', 'Polar Expedition Company')} priority />
+        <Link href="/" className="flex min-w-0 justify-self-start items-center gap-2 text-[var(--text)] hover:text-[var(--accent)] transition-colors">
+          <Logo />
         </Link>
 
         {/* Desktop Navigation */}
