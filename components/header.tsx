@@ -105,9 +105,9 @@ export function Header() {
           <Image
             src="/images/logo.png"
             alt={t('Полярная Экспедиционная Компания', 'Polar Expedition Company')}
-            width={150}
-            height={60}
-            className="object-contain dark:brightness-0 dark:invert"
+            width={175}
+            height={70}
+            className="h-auto w-[min(40vw,175px)] lg:w-[150px] xl:w-[175px] object-contain dark:brightness-0 dark:invert"
             priority
           />
         </Link>

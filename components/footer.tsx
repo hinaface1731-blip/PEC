@@ -38,9 +38,9 @@ export function Footer() {
               <Image
                 src="/images/logo.png"
                 alt={t('Полярная Экспедиционная Компания', 'Polar Expedition Company')}
-                width={150}
-                height={60}
-                className="object-contain dark:brightness-0 dark:invert"
+                width={175}
+                height={70}
+                className="h-auto max-w-full object-contain dark:brightness-0 dark:invert"
                 priority
               />
             </Link>
