@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: { ignoreBuildErrors: true },
   images: { 
     unoptimized: false,  // ← убедитесь, что false (или удалите эту строку)
     formats: ['image/avif', 'image/webp'],  // ← конвертация в AVIF и WebP
